@@ -1,6 +1,11 @@
 <template>
     <section class="hero-container">
-        <div class="hero-bg"></div>
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="/videos/01.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        <!-- <div class="hero-bg"></div> -->
         <div class="hero-pattern"></div>
 
         <div class="hero-content">
@@ -61,6 +66,31 @@
     overflow: hidden;
 }
 
+/* Background Video Styling */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures video fills the screen without stretching */
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* Darkens the bottom and top to make text and nav pop */
+    background: linear-gradient(
+        to top,
+        rgba(13, 13, 13, 1) 0%,
+        /* Solid black at bottom */ rgba(13, 13, 13, 0.4) 50%,
+        /* Semi-transparent in middle */ rgba(13, 13, 13, 0.7) 100%
+            /* Darker at top for Navbar visibility */
+    );
+}
+
 /* Background & Patterning */
 .hero-bg {
     position: absolute;
@@ -77,6 +107,7 @@
 .hero-pattern {
     position: absolute;
     inset: 0;
+    z-index: 2;
     background-image:
         linear-gradient(rgba(201, 168, 76, 0.05) 1px, transparent 1px),
         linear-gradient(90deg, rgba(201, 168, 76, 0.05) 1px, transparent 1px);
