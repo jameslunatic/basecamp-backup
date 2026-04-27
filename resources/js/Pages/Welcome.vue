@@ -1,11 +1,9 @@
 <script setup>
 import { onMounted } from "vue";
-import { Head, Link } from "@inertiajs/vue3";
+import { Head } from "@inertiajs/vue3";
 import Navbar from "@/Components/BaseCamp/Navbar.vue";
 import Hero from "@/Components/BaseCamp/Hero.vue";
 import Pillars from "@/Components/BaseCamp/Pillars.vue";
-import About from "@/Components/BaseCamp/About.vue";
-import Offerings from "@/Components/BaseCamp/Offerings.vue";
 import Pricing from "@/Components/BaseCamp/Pricing.vue";
 import Footer from "@/Components/BaseCamp/Footer.vue";
 
@@ -40,8 +38,6 @@ onMounted(() => {
         <main>
             <Hero />
             <Pillars />
-            <About />
-            <Offerings />
             <Pricing />
         </main>
 

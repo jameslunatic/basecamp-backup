@@ -51,13 +51,79 @@ const recoveryData = [
     {
         num: "01",
         icon: "🧊",
-        title: "",
-        desc: "",
+        title: "Cold Plunge Circuits",
+        desc: "Multi-station cold immersion for rapid inflammation reduction and neural recovery. Guided rotation protocols available.",
+    },
+    {
+        num: "02",
+        icon: "🔥",
+        title: "Sauna & Contrast Therapy",
+        desc: "Men's and women's dedicated sauna facilities, plus contrast therapy lanes — alternating hot and cold for circulation and lymphatic drainage.",
+    },
+    {
+        num: "03",
+        icon: "🫁",
+        title: "Hyperbaric Oxygen Therapy",
+        desc: "Advanced pressurised oxygen therapy for accelerated healing, cellular reset, and enhanced cognitive performance post-training.",
+    },
+    {
+        num: "04",
+        icon: "💡",
+        title: "Red Light Therapy",
+        desc: "Full-body LED light bed for cellular rejuvenation, improved recovery markers, reduced inflammation, and anti-aging benefits.",
+    },
+    {
+        num: "05",
+        icon: "🥾",
+        title: "Compression Boots Lounge",
+        desc: "Dynamic air compression for enhanced blood flow, reduced muscle soreness, and accelerated post-workout recovery.",
+    },
+    {
+        num: "06",
+        icon: "💆",
+        title: "Sports Massage & Physio",
+        desc: "Multiple professional treatment rooms for massage, bodywork, and recovery treatments. Built for high-volume training camp demand.",
     },
 ];
 
-const lifestyleData = [{}];
-// Recovery and Lifestyle data arrays would follow a similar structure...
+const lifestyleData = [
+    {
+        num: "01",
+        icon: "☕",
+        title: "Café & Social Hub",
+        desc: "Performance nutrition-focused food and beverage, with spaces deliberately designed for connection and community dwell time.",
+    },
+    {
+        num: "02",
+        icon: "🏕️",
+        title: "Training Camps",
+        desc: "Immersive multi-day experiences with accommodation partnerships at Villa Del Rey and CWC. Weekend to week-long programmes.",
+    },
+    {
+        num: "03",
+        icon: "🏆",
+        title: "Community Competitions",
+        desc: "Regular in-house competitions, qualifying events, and flagship annual comps that establish BaseCamp as a legitimate competition venue.",
+    },
+    {
+        num: "04",
+        icon: "🏢",
+        title: "Corporate Off-sites",
+        desc: "Customised team-building and wellness programming for companies seeking transformative experiences beyond standard retreats.",
+    },
+    {
+        num: "05",
+        icon: "💻",
+        title: "Digital Nomad Stays",
+        desc: "Extended-stay packages for remote workers seeking locations that support productivity, fitness, and active community living.",
+    },
+    {
+        num: "06",
+        icon: "📅",
+        title: "Events & Workshops",
+        desc: "Programming calendar featuring skill clinics, nutrition seminars, breathwork workshops, and community gatherings that build belonging.",
+    },
+];
 </script>
 
 <template>
