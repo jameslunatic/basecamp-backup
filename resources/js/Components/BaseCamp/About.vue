@@ -2,6 +2,11 @@
     <section class="section about">
         <div class="about-inner">
             <div class="about-visual reveal">
+                <video autoplay muted loop playsinline class="about-video">
+                    <source src="/videos/01.mp4" type="video/mp4" />
+                </video>
+
+                <div class="about-video-overlay"></div>
                 <div class="about-badge">
                     <strong>SEA's</strong>
                     <span
@@ -113,7 +118,32 @@ h2 {
     height: 540px;
     overflow: hidden;
     background: linear-gradient(135deg, #1a1510 0%, #0d1206 50%, #0d1a14 100%);
+    border: 1px solid var(--border);
 }
+
+.about-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    filter: grayscale(20%) brightness(0.8); /* Matches the stealth theme */
+}
+
+.about-video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* This gradient helps the gold badge "pop" from the bottom left */
+    background: linear-gradient(
+        225deg,
+        rgba(13, 13, 13, 0) 0%,
+        rgba(13, 13, 13, 0.4) 100%
+    );
+}
+
 .about-badge {
     position: absolute;
     bottom: 32px;
@@ -121,6 +151,8 @@ h2 {
     background: var(--gold);
     padding: 20px 28px;
     color: var(--black);
+    z-index: 2;
+    box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.5);
 }
 
 .about-badge strong {
