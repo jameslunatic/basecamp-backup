@@ -18,7 +18,7 @@ const trainingData = [
     },
     {
         num: "02",
-        icon: "跑",
+        icon: "🏃",
         title: "HYROX Programme",
         desc: "Structured hybrid fitness programming combining functional strength with endurance cardio.",
     },
@@ -181,6 +181,19 @@ const lifestyleData = [
 </template>
 
 <style scoped>
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .section-label {
     font-size: 9px;
     letter-spacing: 4px;
@@ -235,6 +248,7 @@ const lifestyleData = [
     gap: 2px;
     background: var(--border);
 }
+
 .card {
     background: #111;
     padding: 40px 36px;
@@ -242,9 +256,11 @@ const lifestyleData = [
     overflow: hidden;
     transition: background 0.3s;
 }
+
 .card:hover {
     background: #151515;
 }
+
 .card::before {
     content: "";
     position: absolute;
@@ -255,15 +271,39 @@ const lifestyleData = [
     background: var(--gold);
     transition: height 0.35s ease;
 }
+
 .card:hover::before {
     height: 100%;
 }
+
 .card-num {
     font-family: "Bebas Neue", sans-serif;
     font-size: 52px;
     color: rgba(201, 168, 76, 0.08);
+    line-height: 1;
     position: absolute;
     top: 16px;
     right: 20px;
+}
+
+.card-icon {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--off-white);
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
 }
 </style>

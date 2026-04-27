@@ -9,10 +9,10 @@
                 <div class="price-type">Base</div>
                 <div class="price-value">₱2,500<span>/mo</span></div>
                 <ul class="price-features">
-                    <li>Full Facility Access</li>
-                    <li>Standard Recovery Zone</li>
-                    <li>Community Events</li>
-                    <li>No Lock-in Contract</li>
+                    <li>Unlimited open gym access during staffed hours</li>
+                    <li>Self-directed training</li>
+                    <li>Access to commercial gym area</li>
+                    <li>Community events access</li>
                 </ul>
                 <a href="#" class="price-btn">Get Started</a>
             </div>
@@ -22,10 +22,11 @@
                 <div class="price-type">Athlete</div>
                 <div class="price-value">₱4,500<span>/mo</span></div>
                 <ul class="price-features">
-                    <li>Unlimited Training Classes</li>
-                    <li>Daily Recovery Lab Credits</li>
-                    <li>Priority Workshop Access</li>
-                    <li>Founder's Merch Kit</li>
+                    <li>All coached CrossFit & group classes</li>
+                    <li>Unlimited open gym access</li>
+                    <li>HYROX programme inclusion</li>
+                    <li>Community competitions & events</li>
+                    <li>Priority class booking</li>
                 </ul>
                 <a href="#" class="price-btn">Join as Founder</a>
             </div>
@@ -35,10 +36,13 @@
                 <div class="price-type">Premium</div>
                 <div class="price-value">₱7,500<span>/mo</span></div>
                 <ul class="price-features">
-                    <li>Personalized Programming</li>
-                    <li>Unlimited Recovery Access</li>
-                    <li>Biometric Tracking</li>
-                    <li>Performance Nutrition</li>
+                    <li>Everything in Athlete tier</li>
+                    <li>
+                        4 monthly recovery credits (sauna / ice bath / therapy)
+                    </li>
+                    <li>2 guest passes per month</li>
+                    <li>Exclusive member events</li>
+                    <li>Yoga add-on included</li>
                 </ul>
                 <a href="#" class="price-btn">Apply Now</a>
             </div>
@@ -47,6 +51,19 @@
 </template>
 
 <style scoped>
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .section-label {
     font-size: 9px;
     letter-spacing: 4px;
@@ -119,12 +136,24 @@
     list-style: none;
     margin: 32px 0;
     flex-grow: 1;
+    flex-direction: column;
 }
 .price-features li {
     font-size: 14px;
     margin-bottom: 12px;
     color: rgba(245, 242, 238, 0.7);
+    align-items: flex-start;
 }
+
+.price-features li::before {
+    content: "— ";
+    color: var(--gold);
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    margin-right: 5px;
+}
+
 .price-btn {
     text-align: center;
     padding: 16px;
