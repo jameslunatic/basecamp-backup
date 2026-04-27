@@ -5,8 +5,9 @@
 
         <div class="pricing-grid">
             <div class="price-card">
-                <div class="price-type">Base Entry</div>
-                <div class="price-value">₱4,500<span>/mo</span></div>
+                <div class="popular-badge">Local Basic</div>
+                <div class="price-type">Base</div>
+                <div class="price-value">₱2,500<span>/mo</span></div>
                 <ul class="price-features">
                     <li>Full Facility Access</li>
                     <li>Standard Recovery Zone</li>
@@ -18,8 +19,8 @@
 
             <div class="price-card featured">
                 <div class="popular-badge">Most Popular</div>
-                <div class="price-type">Founding Member</div>
-                <div class="price-value">₱6,800<span>/mo</span></div>
+                <div class="price-type">Athlete</div>
+                <div class="price-value">₱4,500<span>/mo</span></div>
                 <ul class="price-features">
                     <li>Unlimited Training Classes</li>
                     <li>Daily Recovery Lab Credits</li>
@@ -30,8 +31,9 @@
             </div>
 
             <div class="price-card">
-                <div class="price-type">Elite Performance</div>
-                <div class="price-value">₱12,500<span>/mo</span></div>
+                <div class="popular-badge">All Access</div>
+                <div class="price-type">Premium</div>
+                <div class="price-value">₱7,500<span>/mo</span></div>
                 <ul class="price-features">
                     <li>Personalized Programming</li>
                     <li>Unlimited Recovery Access</li>
@@ -82,14 +84,14 @@
 }
 .price-card.featured {
     border-top: 4px solid var(--gold);
-    background: #151515;
+    background: #2c2c2c;
     transform: scale(1.05);
     z-index: 2;
 }
 .popular-badge {
     position: absolute;
     top: 0;
-    right: 48px;
+    right: 40px;
     background: var(--gold);
     color: #000;
     font-size: 9px;
