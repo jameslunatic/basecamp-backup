@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap");
+
+:root {
+    --black: #0d0d0d;
+    --off-white: #f5f2ee;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --mid: #2a2a2a;
+    --muted: #7a7570;
+    --border: rgba(201, 168, 76, 0.18);
+}
+
+body {
+    font-family: "DM Sans", sans-serif; /* Sets the default for the whole app */
+    background: #0d0d0d;
+    color: #f5f2ee;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

@@ -1,0 +1,203 @@
+<script setup>
+import { ref } from "vue";
+
+const activeTab = ref("training");
+
+const tabs = [
+    { id: "training", label: "Training" },
+    { id: "recovery", label: "Recovery" },
+    { id: "lifestyle", label: "Lifestyle" },
+];
+
+const trainingData = [
+    {
+        num: "01",
+        icon: "🏋️",
+        title: "Functional Fitness (CrossFit)",
+        desc: "Constantly varied functional movements at high intensity. Competition-grade rigs, platforms, and equipment.",
+    },
+    {
+        num: "02",
+        icon: "跑",
+        title: "HYROX Programme",
+        desc: "Structured hybrid fitness programming combining functional strength with endurance cardio.",
+    },
+    {
+        num: "03",
+        icon: "🌿",
+        title: "Outdoor Training Zone",
+        desc: "673 sqm of outdoor facility for sprint work, sled pushes, and large-group programming.",
+    },
+    {
+        num: "04",
+        icon: "💪",
+        title: "Commercial Gym",
+        desc: "Dedicated aesthetics and physique training space with traditional strength equipment.",
+    },
+    {
+        num: "05",
+        icon: "🧘",
+        title: "Yoga & Mobility Studio",
+        desc: "Purpose-built space for yoga, mobility work, and mind-body practices.",
+    },
+    {
+        num: "06",
+        icon: "🎯",
+        title: "Coaching-Led Design",
+        desc: "Every programme run by experienced coaches who understand progressive overload.",
+    },
+];
+const recoveryData = [
+    {
+        num: "01",
+        icon: "🧊",
+        title: "",
+        desc: "",
+    },
+];
+
+const lifestyleData = [{}];
+// Recovery and Lifestyle data arrays would follow a similar structure...
+</script>
+
+<template>
+    <section class="section offerings">
+        <div class="offerings-header reveal">
+            <div>
+                <p class="section-label">What We Offer</p>
+                <h2 class="section-title">Everything You Need</h2>
+            </div>
+            <div class="tab-bar">
+                <button
+                    v-for="tab in tabs"
+                    :key="tab.id"
+                    @click="activeTab = tab.id"
+                    :class="['tab', { active: activeTab === tab.id }]"
+                >
+                    {{ tab.label }}
+                </button>
+            </div>
+        </div>
+
+        <div v-show="activeTab === 'training'" class="tab-content active">
+            <div class="cards-grid reveal">
+                <div v-for="item in trainingData" :key="item.num" class="card">
+                    <div class="card-num">{{ item.num }}</div>
+                    <div class="card-icon">{{ item.icon }}</div>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.desc }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div v-show="activeTab === 'recovery'" class="tab-content active">
+            <div class="cards-grid reveal">
+                <div v-for="item in recoveryData" :key="item.num" class="card">
+                    <div class="card-num">{{ item.num }}</div>
+                    <div class="card-icon">{{ item.icon }}</div>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.desc }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div v-show="activeTab === 'lifestyle'" class="tab-content active">
+            <div class="cards-grid reveal">
+                <div v-for="item in lifestyleData" :key="item.num" class="card">
+                    <div class="card-num">{{ item.num }}</div>
+                    <div class="card-icon">{{ item.icon }}</div>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.desc }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<style scoped>
+.section-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(40px, 5vw, 72px);
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--off-white);
+    margin-bottom: 24px;
+}
+
+.offerings {
+    background: #111;
+    padding: 100px 64px;
+}
+.offerings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+}
+.tab-bar {
+    display: flex;
+    border: 1px solid var(--border);
+}
+.tab {
+    padding: 10px 24px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    border-right: 1px solid var(--border);
+}
+.tab.active {
+    background: var(--gold);
+    color: var(--black);
+}
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+}
+.card {
+    background: #111;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+}
+.card:hover {
+    background: #151515;
+}
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.35s ease;
+}
+.card:hover::before {
+    height: 100%;
+}
+.card-num {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 52px;
+    color: rgba(201, 168, 76, 0.08);
+    position: absolute;
+    top: 16px;
+    right: 20px;
+}
+</style>
