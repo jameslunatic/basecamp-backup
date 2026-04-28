@@ -6,22 +6,41 @@ import { Link } from "@inertiajs/vue3";
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-brand">
-                <div class="nav-logo">
-                    <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
-                        <rect width="36" height="36" rx="18" fill="#C9A84C" />
-                        <path d="M10 24L18 10L26 24H10Z" fill="#0D0D0D" />
+                <a href="/" class="flex items-center gap-3 no-underline">
+                    <svg class="w-9 h-9" viewBox="0 0 36 44" fill="none">
+                        <path
+                            d="M18 2L3 8V20C3 29 10 37 18 42C26 37 33 29 33 20V8L18 2Z"
+                            stroke="#C9A84C"
+                            stroke-width="1.5"
+                            fill="rgba(201,168,76,0.07)"
+                        />
+                        <rect
+                            x="10"
+                            y="17"
+                            width="16"
+                            height="2"
+                            rx="1"
+                            fill="#C9A84C"
+                        />
+                        <circle
+                            cx="18"
+                            cy="24"
+                            r="3"
+                            stroke="#C9A84C"
+                            stroke-width="1.2"
+                        />
                     </svg>
-                    <div class="nav-logo-text">
+                    <div class="flex flex-col leading-none">
                         <span
-                            class="block font-['Bebas_Neue'] text-xl tracking-[2px]"
+                            class="font-['Bebas_Neue'] text-xl tracking-[2px] text-[#f5f2ee]"
                             >BaseCamp</span
                         >
                         <span
                             class="text-[9px] tracking-[3px] text-[var(--gold)] uppercase"
-                            >CamSur</span
+                            >★ CamSur ★</span
                         >
                     </div>
-                </div>
+                </a>
                 <p class="footer-tagline">
                     Southeast Asia's premier high-performance training and
                     recovery destination.
