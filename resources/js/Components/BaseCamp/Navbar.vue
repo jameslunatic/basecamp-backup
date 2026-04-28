@@ -48,9 +48,13 @@ defineProps({ canLogin: Boolean, canRegister: Boolean });
             <li>
                 <Link :href="route('home')" class="nav-link">Home</Link>
             </li>
-            <li><a href="#offerings" class="nav-link">Training</a></li>
-            <li><a href="#recovery" class="nav-link">Recovery</a></li>
-            <li><a href="#pricing" class="nav-link">Membership</a></li>
+            <!-- <li><a href="#offerings" class="nav-link">Training</a></li>
+            <li><a href="#recovery" class="nav-link">Recovery</a></li> -->
+            <li>
+                <Link :href="route('membership')" class="nav-link"
+                    >Membership</Link
+                >
+            </li>
 
             <li>
                 <Link :href="route('about')" class="nav-link">About</Link>

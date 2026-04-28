@@ -4,7 +4,7 @@ import { Head } from "@inertiajs/vue3";
 import Navbar from "@/Components/BaseCamp/Navbar.vue";
 import Hero from "@/Components/BaseCamp/Hero.vue";
 import Pillars from "@/Components/BaseCamp/Pillars.vue";
-import Pricing from "@/Components/BaseCamp/Pricing.vue";
+import Banner from "@/Components/BaseCamp/Banner.vue";
 import Footer from "@/Components/BaseCamp/Footer.vue";
 
 defineProps({
@@ -38,7 +38,7 @@ onMounted(() => {
         <main>
             <Hero />
             <Pillars />
-            <Pricing />
+            <Banner />
         </main>
 
         <Footer />

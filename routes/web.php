@@ -21,6 +21,13 @@ Route::get('/about', function () {
     ]);
 })->name('about');
 
+Route::get('/membership', function () {
+    return Inertia::render('Membership', [
+        'canLogin' => Route::has('login'),
+        'canRegister' => Route::has('register'),
+    ]);
+})->name('membership');
+
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
