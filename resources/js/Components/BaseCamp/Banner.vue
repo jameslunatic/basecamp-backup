@@ -22,7 +22,7 @@
 .banner-section {
     background: var(--gold);
     padding: 80px 64px;
-    margin: 0 40px; /* Creates the floating card effect from your image */
+    margin: 0px 0px;
     position: relative;
     z-index: 5;
 }
