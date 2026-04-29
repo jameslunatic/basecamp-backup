@@ -377,14 +377,16 @@ const lifestyleData = [
     top: -20px;
     right: -10px;
 
-    color: rgba(255, 255, 255, 0.08);
+    color: rgb(66, 66, 66);
     transition: color 0.35s ease;
+    text-shadow: 1px 2px 1px rgba(0, 0, 0, 1);
     z-index: 2;
 }
 
 .card-icon {
     font-size: 24px;
     margin-bottom: 20px;
+    text-shadow: 1px 2px 1px rgba(0, 0, 0, 1);
 }
 
 .card h3 {
