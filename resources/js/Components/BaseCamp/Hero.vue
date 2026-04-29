@@ -229,6 +229,7 @@ h1 {
     text-transform: uppercase;
     letter-spacing: 2px;
     color: var(--muted);
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
 }
 
 /* Scroll Hint */
