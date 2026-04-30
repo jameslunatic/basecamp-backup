@@ -28,6 +28,13 @@ Route::get('/membership', function () {
     ]);
 })->name('membership');
 
+Route::get('/book', function () {
+    return Inertia::render('Book', [
+        'canLogin' => Route::has('login'),
+        'canRegister' => Route::has('register'),
+    ]);
+})->name('book');
+
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');

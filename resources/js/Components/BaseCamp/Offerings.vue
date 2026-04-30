@@ -183,7 +183,8 @@ const lifestyleData = [
 
                         <div class="card-content">
                             <div class="card-num">{{ item.num }}</div>
-                            <div class="card-icon">{{ item.icon }}</div>
+                            <div class="card-icon"></div>
+                            <!-- <div class="card-icon">{{ item.icon }}</div> -->
                             <h3>{{ item.title }}</h3>
                             <p>{{ item.desc }}</p>
                         </div>
@@ -395,6 +396,7 @@ const lifestyleData = [
     letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--off-white);
+    padding-top: 35px;
     margin-bottom: 12px;
 }
 

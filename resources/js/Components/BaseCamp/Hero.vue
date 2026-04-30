@@ -26,7 +26,9 @@
             </p>
 
             <div class="hero-actions reveal">
-                <a href="#" class="btn-primary">Become a Member</a>
+                <a :href="route('membership')" class="btn-primary"
+                    >Become a Member</a
+                >
                 <a href="#" class="btn-outline">Schedule a Tour</a>
             </div>
         </div>

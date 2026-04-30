@@ -57,6 +57,10 @@ defineProps({ canLogin: Boolean, canRegister: Boolean });
             </li>
 
             <li>
+                <Link :href="route('book')" class="nav-link">Book</Link>
+            </li>
+
+            <li>
                 <Link :href="route('about')" class="nav-link">About</Link>
             </li>
         </ul>

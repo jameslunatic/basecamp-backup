@@ -37,7 +37,6 @@ onMounted(() => {
 
         <main>
             <About />
-            <Offerings />
             <InfoBooking />
         </main>
 
