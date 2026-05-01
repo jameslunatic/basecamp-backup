@@ -19,6 +19,19 @@
 </template>
 
 <style scoped>
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .banner-section {
     background: var(--gold);
     padding: 80px 64px;

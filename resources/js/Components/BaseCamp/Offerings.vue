@@ -1,13 +1,30 @@
 <script setup>
-import { ref } from "vue";
+import { ref, watch, onMounted, nextTick } from "vue";
 
 const activeTab = ref("training");
+const transitionKey = ref(0);
+const showCards = ref(false); // controls the 'visible' class
 
 const tabs = [
     { id: "training", label: "Training" },
     { id: "recovery", label: "Recovery" },
     { id: "lifestyle", label: "Lifestyle" },
 ];
+
+onMounted(() => {
+    showCards.value = false; //Trigger initial animation on mount
+});
+
+watch(activeTab, async () => {
+    showCards.value = false; // Reset animation state
+    transitionKey.value++; // Force re-render
+
+    // wait fir update, then retrigger animation
+    await nextTick();
+    setTimeout(() => {
+        showCards.value = true;
+    }, 50);
+});
 
 const trainingData = [
     {
@@ -165,7 +182,11 @@ const lifestyleData = [
 
         <div v-for="tab in tabs" :key="tab.id">
             <div v-show="activeTab === tab.id" class="tab-content active">
-                <div class="cards-grid reveal">
+                <div
+                    :key="transitionKey"
+                    class="cards-grid reveal"
+                    :class="{ visible: showCards }"
+                >
                     <div
                         v-for="item in tab.id === 'training'
                             ? trainingData
@@ -373,6 +394,9 @@ const lifestyleData = [
 .card-content {
     position: relative;
     z-index: 3;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
 .card-num {
@@ -403,32 +427,34 @@ const lifestyleData = [
     color: var(--off-white);
     padding-top: 35px;
     margin-bottom: 12px;
+    text-shadow: 1px 2px 1px rgba(0, 0, 0, 1);
 }
 
 .card p {
     font-size: 12px;
     font-weight: 300;
     line-height: 1.8;
+    margin-bottom: 0;
     color: var(--off-white);
     text-shadow: 1px 2px 1px rgba(0, 0, 0, 1);
 }
 
 .info-actions {
-    margin-top: 2px; /* Pushes buttons to the bottom of the block */
-    padding-top: 14px;
+    margin-top: auto;
+    padding-top: 24px;
     display: flex;
-    flex-direction: column; /* Stacked for a cleaner look in the narrow column */
+    flex-direction: column;
     gap: 12px;
 }
 
 .btn-info-outline {
     background: transparent;
-    border: 1px solid var(--border);
+    border: 3px solid var(--border);
     color: var(--off-white);
     padding: 14px 20px;
     font-family: "Bebas Neue", sans-serif;
     font-size: 14px;
-    letter-spacing: 2px;
+    letter-spacing: 4px;
     text-transform: uppercase;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -438,6 +464,6 @@ const lifestyleData = [
 .btn-info-outline:hover {
     border-color: var(--gold);
     color: var(--gold);
-    background: rgba(201, 168, 76, 0.05);
+    background: rgba(0, 0, 0, 0.3);
 }
 </style>
