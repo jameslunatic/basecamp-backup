@@ -187,6 +187,11 @@ const lifestyleData = [
                             <!-- <div class="card-icon">{{ item.icon }}</div> -->
                             <h3>{{ item.title }}</h3>
                             <p>{{ item.desc }}</p>
+                            <div class="info-actions">
+                                <button class="btn-info-outline">
+                                    Book Now
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -406,5 +411,33 @@ const lifestyleData = [
     line-height: 1.8;
     color: var(--off-white);
     text-shadow: 1px 2px 1px rgba(0, 0, 0, 1);
+}
+
+.info-actions {
+    margin-top: 2px; /* Pushes buttons to the bottom of the block */
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column; /* Stacked for a cleaner look in the narrow column */
+    gap: 12px;
+}
+
+.btn-info-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--off-white);
+    padding: 14px 20px;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-info-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201, 168, 76, 0.05);
 }
 </style>
