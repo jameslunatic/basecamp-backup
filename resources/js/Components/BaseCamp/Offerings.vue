@@ -1,6 +1,22 @@
 <script setup>
 import { ref, watch, onMounted, nextTick } from "vue";
 
+const isModalOpen = ref(false);
+const selectedOffer = ref(null);
+const selectedDate = ref("");
+
+const openBooking = (item) => {
+    selectedOffer.value = item;
+    isModalOpen.value = true;
+    // Reset date when opening
+    selectedDate.value = new Date().toISOString().split("T")[0];
+};
+
+const closeModal = () => {
+    isModalOpen.value = false;
+    selectedOffer.value = null;
+};
+
 const activeTab = ref("training");
 const transitionKey = ref(0);
 const showCards = ref(false); // controls the 'visible' class
@@ -33,6 +49,8 @@ const trainingData = [
         title: "Functional Fitness (CrossFit)",
         desc: "Constantly varied functional movements at high intensity. Competition-grade rigs, platforms, and equipment.",
         img: "/images/crossfit.jpg",
+        price: 450,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "02",
@@ -40,6 +58,8 @@ const trainingData = [
         title: "HYROX Programme",
         desc: "Structured hybrid fitness programming combining functional strength with endurance cardio.",
         img: "/images/hyrox.jpg",
+        price: 250,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "03",
@@ -47,6 +67,8 @@ const trainingData = [
         title: "Outdoor Training Zone",
         desc: "673 sqm of outdoor facility for sprint work, sled pushes, and large-group programming.",
         img: "/images/otz.jpg",
+        price: 300,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "04",
@@ -54,6 +76,8 @@ const trainingData = [
         title: "Commercial Gym",
         desc: "Dedicated aesthetics and physique training space with traditional strength equipment.",
         img: "/images/comgym.webp",
+        price: 400,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "05",
@@ -61,6 +85,8 @@ const trainingData = [
         title: "Yoga & Mobility Studio",
         desc: "Purpose-built space for yoga, mobility work, and mind-body practices.",
         img: "/images/yoga.jpg",
+        price: 150,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "06",
@@ -68,6 +94,8 @@ const trainingData = [
         title: "Coaching-Led Design",
         desc: "Every programme run by experienced coaches who understand progressive overload.",
         img: "/images/coach.png",
+        price: 350,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
 ];
 const recoveryData = [
@@ -77,6 +105,8 @@ const recoveryData = [
         title: "Cold Plunge Circuits",
         desc: "Multi-station cold immersion for rapid inflammation reduction and neural recovery. Guided rotation protocols available.",
         img: "/images/coldplunge.jpg",
+        price: 450,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "02",
@@ -84,6 +114,8 @@ const recoveryData = [
         title: "Sauna & Contrast Therapy",
         desc: "Men's and women's dedicated sauna facilities, plus contrast therapy lanes — alternating hot and cold for circulation and lymphatic drainage.",
         img: "/images/sauna.jpg",
+        price: 300,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "03",
@@ -91,6 +123,8 @@ const recoveryData = [
         title: "Hyperbaric Oxygen Therapy",
         desc: "Advanced pressurised oxygen therapy for accelerated healing, cellular reset, and enhanced cognitive performance post-training.",
         img: "/images/hyperbaric.png",
+        price: 200,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "04",
@@ -98,6 +132,8 @@ const recoveryData = [
         title: "Red Light Therapy",
         desc: "Full-body LED light bed for cellular rejuvenation, improved recovery markers, reduced inflammation, and anti-aging benefits.",
         img: "/images/redlight.jpg",
+        price: 150,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "05",
@@ -105,6 +141,8 @@ const recoveryData = [
         title: "Compression Boots Lounge",
         desc: "Dynamic air compression for enhanced blood flow, reduced muscle soreness, and accelerated post-workout recovery.",
         img: "/images/compboots.png",
+        price: 250,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "06",
@@ -112,6 +150,8 @@ const recoveryData = [
         title: "Sports Massage & Physio",
         desc: "Multiple professional treatment rooms for massage, bodywork, and recovery treatments. Built for high-volume training camp demand.",
         img: "/images/sportsmassage.webp",
+        price: 150,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
 ];
 
@@ -122,6 +162,8 @@ const lifestyleData = [
         title: "Café & Social Hub",
         desc: "Performance nutrition-focused food and beverage, with spaces deliberately designed for connection and community dwell time.",
         img: "/images/socialhub.jpg",
+        price: 400,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "02",
@@ -129,6 +171,8 @@ const lifestyleData = [
         title: "Training Camps",
         desc: "Immersive multi-day experiences with accommodation partnerships at Villa Del Rey and CWC. Weekend to week-long programmes.",
         img: "/images/trainingcamps.jpg",
+        price: 500,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "03",
@@ -136,6 +180,8 @@ const lifestyleData = [
         title: "Community Competitions",
         desc: "Regular in-house competitions, qualifying events, and flagship annual comps that establish BaseCamp as a legitimate competition venue.",
         img: "/images/community.jpeg",
+        price: 250,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "04",
@@ -143,6 +189,8 @@ const lifestyleData = [
         title: "Corporate Off-sites",
         desc: "Customised team-building and wellness programming for companies seeking transformative experiences beyond standard retreats.",
         img: "/images/corpoffsite.jpg",
+        price: 350,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "05",
@@ -150,6 +198,8 @@ const lifestyleData = [
         title: "Digital Nomad Stays",
         desc: "Extended-stay packages for remote workers seeking locations that support productivity, fitness, and active community living.",
         img: "/images/digitalnomad.webp",
+        price: 200,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
     {
         num: "06",
@@ -157,6 +207,8 @@ const lifestyleData = [
         title: "Events & Workshops",
         desc: "Programming calendar featuring skill clinics, nutrition seminars, breathwork workshops, and community gatherings that build belonging.",
         img: "/images/workshop.jpg",
+        price: 150,
+        addons: ["Protein Shake", "Personal Locker", "Post-workout Sauna"],
     },
 ];
 </script>
@@ -209,7 +261,10 @@ const lifestyleData = [
                             <h3>{{ item.title }}</h3>
                             <p>{{ item.desc }}</p>
                             <div class="info-actions">
-                                <button class="btn-info-outline">
+                                <button
+                                    class="btn-info-outline"
+                                    @click="openBooking(item)"
+                                >
                                     Book Now
                                 </button>
                             </div>
@@ -218,6 +273,75 @@ const lifestyleData = [
                 </div>
             </div>
         </div>
+
+        <!-- Modal -->
+        <Teleport to="body">
+            <Transition name="fade">
+                <div
+                    v-if="isModalOpen"
+                    class="modal-overlay"
+                    @click.self="closeModal"
+                >
+                    <div class="modal-container">
+                        <button class="modal-close" @click="closeModal">
+                            ×
+                        </button>
+
+                        <div class="modal-grid">
+                            <div
+                                class="modal-image"
+                                :style="{
+                                    backgroundImage: `url(${selectedOffer.img})`,
+                                }"
+                            ></div>
+
+                            <div class="modal-details">
+                                <p class="section-label">Booking for</p>
+                                <h2 class="modal-title">
+                                    {{ selectedOffer.title }}
+                                </h2>
+                                <p class="modal-price">
+                                    ₱{{ selectedOffer.price }}
+                                    <span>/ SESSION</span>
+                                </p>
+
+                                <div class="booking-form">
+                                    <label class="form-label"
+                                        >Select Date</label
+                                    >
+                                    <input
+                                        type="date"
+                                        v-model="selectedDate"
+                                        class="date-picker"
+                                    />
+
+                                    <label class="form-label"
+                                        >Optional Add-ons</label
+                                    >
+                                    <div class="addons-list">
+                                        <div
+                                            v-for="addon in selectedOffer.addons"
+                                            :key="addon"
+                                            class="addon-item"
+                                        >
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox" />
+                                                <span class="checkmark"></span>
+                                                {{ addon }}
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn-confirm">
+                                        Confirm Booking
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </Transition>
+        </Teleport>
 
         <!-- <div v-show="activeTab === 'training'" class="tab-content active">
             <div class="cards-grid reveal">
@@ -465,5 +589,204 @@ const lifestyleData = [
     border-color: var(--gold);
     color: var(--gold);
     background: rgba(0, 0, 0, 0.3);
+}
+
+/* MODAL */
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.4s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: var(--off-white);
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    color: var(--gold);
+    transform: rotate(90deg);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-container {
+    background: #151515;
+    width: 90%;
+    max-width: 900px;
+    position: relative;
+    border: 1px solid var(--border);
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.modal-image {
+    background-size: cover;
+    background-position: center;
+    min-height: 400px;
+}
+
+.modal-details {
+    padding: 40px;
+    color: var(--off-white);
+}
+
+.modal-price {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 32px;
+    color: var(--gold);
+    margin: 10px 0 30px;
+}
+
+.date-picker {
+    width: 100%;
+    padding: 12px;
+    background: #222;
+    border: 1px solid var(--border);
+    color: white;
+    margin: 10px 0 20px;
+}
+
+.addon-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.custom-checkbox {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+    color: var(--off-white);
+}
+
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    height: 18px;
+    width: 18px;
+    background-color: transparent;
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+}
+
+.custom-checkbox:hover input ~ .checkmark {
+    border-color: var(--gold);
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: var(--gold);
+    border-color: var(--gold);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.custom-checkbox .checkmark:after {
+    left: 6px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid black;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Date Picker Polish */
+.date-picker {
+    width: 100%;
+    padding: 12px;
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    color: var(--off-white);
+    font-family: inherit;
+    margin-bottom: 20px;
+}
+
+.date-picker:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.form-label {
+    display: block;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: var(--off-white);
+}
+
+.btn-confirm {
+    margin-top: 30px;
+    width: 100%;
+    background: var(--gold);
+    color: black;
+    border: none;
+    padding: 16px;
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.btn-confirm:hover {
+    transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+    .modal-grid {
+        grid-template-columns: 1fr;
+    }
+    .modal-image {
+        min-height: 200px;
+    }
 }
 </style>
