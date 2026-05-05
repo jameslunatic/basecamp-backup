@@ -128,6 +128,11 @@ const pricingItems = [
     white-space: nowrap;
     flex-shrink: 0;
     cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.claim-btn:hover {
+    transform: translateY(-2px);
 }
 
 /* Updated Pricing Box to match Callout Box */

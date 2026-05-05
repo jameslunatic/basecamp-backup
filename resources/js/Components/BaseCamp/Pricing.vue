@@ -166,9 +166,19 @@
     letter-spacing: 2px;
     transition: all 0.3s;
 }
+
+.price-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
 .featured .price-btn {
     background: var(--gold);
     color: #000;
     border: none;
+}
+
+.featured .price-btn:hover {
+    transform: translateY(-2px);
 }
 </style>

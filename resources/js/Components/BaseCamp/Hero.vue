@@ -183,6 +183,11 @@ h1 {
     letter-spacing: 2px;
     font-size: 12px;
     text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
 }
 
 .btn-outline {
