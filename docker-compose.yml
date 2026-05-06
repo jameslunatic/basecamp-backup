@@ -1,0 +1,93 @@
+services:
+  app:
+    user: "${USER_UID}:${USER_GID}"
+    environment:
+      HOME: /tmp
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: basecamp_camsur:latest
+    pull_policy: never
+    container_name: basecamp_camsur_app
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    networks:
+      - basecamp_camsur
+    depends_on:
+      - mysql
+      - redis
+    restart: unless-stopped
+    entrypoint: sh /usr/local/bin/entrypoint.sh
+    ports:
+      - "5173:5173"
+
+  php:
+    extends: app
+    container_name: basecamp_camsur_php
+    entrypoint: php
+    scale: 0
+
+  composer:
+    extends: app
+    container_name: basecamp_camsur_composer
+    entrypoint: composer
+    scale: 0
+
+  nginx:
+    image: nginx:alpine
+    container_name: basecamp_camsur_nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - basecamp_camsur
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8
+    container_name: basecamp_camsur_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: basecamp_camsur
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: basecamp_camsur
+      MYSQL_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - basecamp_camsur
+
+  redis:
+    image: redis:alpine
+    container_name: basecamp_camsur_redis
+    volumes:
+      - redisdata:/data
+    networks:
+      - basecamp_camsur
+    restart: unless-stopped
+
+  npm:
+    image: node:alpine
+    entrypoint: npm
+    working_dir: /var/www
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./:/var/www
+    networks:
+      - basecamp_camsur
+    scale: 0
+
+networks:
+  basecamp_camsur:
+
+volumes:
+  dbdata:
+  redisdata:
