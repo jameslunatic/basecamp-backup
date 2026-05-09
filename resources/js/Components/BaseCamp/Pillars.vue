@@ -69,6 +69,11 @@
     color: rgba(201, 168, 76, 0.12);
     line-height: 1;
     margin-bottom: 8px;
+    transition: color 0.3s;
+}
+
+.pillar-item:hover .pillar-num {
+    color: var(--gold);
 }
 
 .pillar-title {
