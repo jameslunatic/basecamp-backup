@@ -48,18 +48,29 @@ import { Link } from "@inertiajs/vue3";
             </div>
 
             <div class="footer-col">
-                <h4>Explore</h4>
-                <a href="#about">Our Story</a>
-                <a href="#offerings">Training</a>
-                <a href="#recovery">Recovery Lab</a>
-                <a href="#contact">Location</a>
+                <h4>The Facility</h4>
+                <a href="#">Overview</a>
+                <a href="#">Training Zones</a>
+                <a href="#">Recovery Floor</a>
+                <a href="#">Architecture</a>
+                <a href="#">Schedule a Tour</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Programmes</h4>
+                <a href="#">CrossFit Classes</a>
+                <a href="#">HYROX Training</a>
+                <a href="#">Yoga & Mobility</a>
+                <a href="#">Training Camps</a>
+                <a href="#">Corporate Groups</a>
             </div>
 
             <div class="footer-col">
                 <h4>Membership</h4>
-                <a href="#pricing">View Pricing</a>
-                <Link :href="route('register')">Founding Members</Link>
+                <a href="#">View Pricing</a>
+                <a href="#">Founding Members</a>
                 <a href="#">Drop-in Rates</a>
+                <a href="#">Camp Packages</a>
                 <a href="#">Contact Us</a>
             </div>
         </div>
@@ -79,8 +90,8 @@ import { Link } from "@inertiajs/vue3";
 }
 .footer-top {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 80px;
+    grid-template-columns: 1.5fr 0.5fr 0.5fr 0.5fr;
+    gap: 10px;
     margin-bottom: 80px;
 }
 .footer-tagline {
@@ -117,5 +128,13 @@ import { Link } from "@inertiajs/vue3";
     color: rgba(255, 255, 255, 0.3);
     letter-spacing: 1px;
     text-transform: uppercase;
+}
+
+.footer-brand p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+    line-height: 1.8;
+    max-width: 240px;
 }
 </style>
